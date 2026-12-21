@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@source not "../docs";
+
+:root {
+  --cv-primary: #8CBF76;
+  --cv-primary-dark: #74AB5C;
+  --cv-primary-ink: #335B26;
+  --cv-on-primary: #111910;
+  --cv-accent: #9DC88B;
+  --cv-light-green: #9AC28C;
+  --cv-dark-surface: #172413;
+  --cv-dark-card: #22341C;
+  --cv-canvas: #F4F7F2;
+  --cv-border: #D2DDD0;
+}
+
+@theme {
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-sans: "Lato", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 7.5rem;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 800 !important;
+    letter-spacing: -0.02em;
+  }
+}
+
+.wood-grain-band {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(154, 194, 140, 0.05) 0px,
+      rgba(154, 194, 140, 0.05) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    linear-gradient(135deg, #101A0D 0%, #172413 55%, #24381E 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@page {
+  size: letter;
+  margin: 0.45in;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #172413 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+@keyframes voiceBar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
